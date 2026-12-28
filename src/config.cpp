@@ -135,7 +135,9 @@ namespace vksumi
 
         CensorShape censorShapeFromStr(const std::string& s)
         {
-            return s == "ellipse" ? CensorShape::Ellipse : CensorShape::Rect;
+            if (s == "ellipse")  return CensorShape::Ellipse;
+            if (s == "rounded")  return CensorShape::Rounded;
+            return CensorShape::Rect;
         }
 
         CensorMode censorModeFromStr(const std::string& s)

@@ -81,6 +81,17 @@ float censorMask(vec2 uv, vec4 rect, float feather, float shape)
     vec2  d = abs(uv - rect.xy);
     vec2  r = max(rect.zw, vec2(1e-5));
     float f = max(feather, 0.001);
+    if (shape > 1.5)
+    {
+        vec2  res    = vec2(textureSize(uSrc, 0));
+        vec2  dp     = d * res;
+        vec2  rp     = r * res;
+        float edge   = min(rp.x, rp.y);
+        float radius = 0.15 * edge;
+        vec2  q      = dp - (rp - radius);
+        float dist   = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - radius;
+        return 1.0 - smoothstep(0.0, f * edge, dist);
+    }
     if (shape > 0.5)
         return 1.0 - smoothstep(1.0, 1.0 + f, length(d / r));
     vec2 t = vec2(1.0) - smoothstep(r, r * (1.0 + f), d);

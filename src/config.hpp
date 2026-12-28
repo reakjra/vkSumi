@@ -31,7 +31,7 @@ namespace vksumi
     };
     static_assert(sizeof(CvdGPU) == 64, "CvdGPU layout drift");
 
-    enum class CensorShape : int { Rect = 0, Ellipse = 1 };
+    enum class CensorShape : int { Rect = 0, Ellipse = 1, Rounded = 2 };
     enum class CensorMode  : int { Pixelate = 0, Blur = 1, Fill = 2 };
 
     struct CensorRegion

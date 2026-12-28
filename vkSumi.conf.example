@@ -64,7 +64,7 @@ daltonize_strength = 1.0    # [0 .. 1], how much of the correction to apply
 # stays on when the color filter is toggled off.
 #   x, y     top-left corner, 0..1
 #   w, h     size, 0..1
-#   shape    rect | ellipse
+#   shape    rect | ellipse | rounded
 #   mode     pixelate | blur | fill
 #   strength block size or blur radius in pixels
 #   feather  soft edge around the box, 0..1
