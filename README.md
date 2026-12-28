@@ -2,8 +2,6 @@
 
 A Vulkan layer for runtime color grading on Linux. Brightness, contrast, saturation, hue, gamma, temperature, tint, RGB gain, 3-band lift/gain. Live `.conf` file with hot reload. Per-game configs. An Adrenalin / NVIDIA Freestyle equivalent.
 
-Made because vkBasalt is unmaintained and the only other option is ReShade -> wine -> inject -> pray (waste of time for some minor tweaks, ain't installing all that.) and whatever mentally ill LUTs were needed for vkBasalt.
-
 > Little note that this does NOT replace VkBasalt's other functionalities (such as CAS, Denoise, etc.), this is purely for color grading sliders.
 
 ## Screenshots
@@ -48,7 +46,7 @@ Drops the `.so` in `~/.local/lib/`, the layer manifest in `~/.local/share/vulkan
 
 ## Use
 
-The layer only activates when `ENABLE_VKSUMI=1` is set, otherwise it's invisible.
+The layer only activates when `ENABLE_VKSUMI=1` is set, otherwise it's invisible (LSFG-VK v1 jumpscare)
 
 Native Linux:
 ```fish
@@ -112,7 +110,7 @@ censor0.x        = 0.88        # top-left corner, 0..1 of the screen
 censor0.y        = 0.975
 censor0.w        = 0.12        # size, 0..1 of the screen
 censor0.h        = 0.025
-censor0.shape    = rect        # rect | ellipse
+censor0.shape    = rect        # rect | ellipse | rounded
 censor0.mode     = pixelate    # pixelate | blur | fill
 censor0.strength = 22          # block size or blur radius in pixels
 censor0.feather  = 0.2         # soft edge around the box, 0..1
@@ -132,33 +130,12 @@ Envs:
 | `VKSUMI_CONFIG_FILE=path/to/.conf` | extra conf merged on top of everything else (per-game and global) |
 | `VKSUMI_DEBUG=1` | logs every layer call to stderr |
 
-## Hotkey
-
-Two ways:
-
-**In-layer** (X11 + XWayland, so Wine/Proton games work):
-Set `toggle_keys = Shift_R+F9` in the conf. Press the combo while the game window is focused. Format is "+"-separated X11 keysym names (full list in `/usr/include/X11/keysymdef.h`).
-
-**Script + compositor bind**:
-```
-# Hyprland (~/.config/hypr/hyprland.conf)
-bind = SHIFT, F9, exec, vksumi-toggle
-
-# sway (~/.config/sway/config)
-bindsym Shift+F9 exec vksumi-toggle
-```
-
 ## Debugging
 
 ```fish
 ENABLE_VKSUMI=1 VKSUMI_DEBUG=1 some-game
 ```
 Dumps every layer call to stderr (pray)
-
-## Credits
-
-Architecture lifted from [vkBasalt](https://github.com/DadSchoorse/vkBasalt) (RIP).
-[MangoHud](https://github.com/flightlessmango/MangoHud)'s code helped figure out a few stuff.
 
 ## License
 
